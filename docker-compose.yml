@@ -1,0 +1,96 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${DB_NAME:-dogville}
+      POSTGRES_USER: ${DB_USER:-dogville}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-dogville_db_pass}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./db/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-dogville} -d ${DB_NAME:-dogville}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      - dogville
+
+  nfs:
+    build:
+      context: .
+      dockerfile: app/nfs/Dockerfile
+    privileged: true
+    volumes:
+      - nfs_data:/srv/nfs/share
+      - ./files/nfs-share:/seed:ro
+    ports:
+      - "2049:2049/tcp"
+      - "2049:2049/udp"
+    healthcheck:
+      test: ["CMD-SHELL", "timeout 2 bash -c '</dev/tcp/127.0.0.1/2049'"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+    networks:
+      - dogville
+
+  bestbuy:
+    build:
+      context: .
+      dockerfile: app/bestbuy/Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+      nfs:
+        condition: service_started
+    environment:
+      DB_HOST: db
+      DB_NAME: ${DB_NAME:-dogville}
+      DB_USER: ${DB_USER:-dogville}
+      DB_PASSWORD: ${DB_PASSWORD:-dogville_db_pass}
+      ADMIN_PATH: ${ADMIN_PATH:-store-console-73fa}
+      SECRET_KEY: ${SECRET_KEY:-dogville-secret-key-2024}
+    cap_add:
+      - SYS_ADMIN
+    security_opt:
+      - apparmor:unconfined
+    networks:
+      - dogville
+
+  schedule:
+    build:
+      context: .
+      dockerfile: app/schedule/Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_NAME: ${DB_NAME:-dogville}
+      DB_USER: ${DB_USER:-dogville}
+      DB_PASSWORD: ${DB_PASSWORD:-dogville_db_pass}
+    networks:
+      - dogville
+
+  nginx:
+    build:
+      context: .
+      dockerfile: app/nginx/Dockerfile
+    depends_on:
+      - bestbuy
+      - schedule
+    ports:
+      - "8080:80"
+    networks:
+      - dogville
+
+volumes:
+  db_data:
+  nfs_data:
+
+networks:
+  dogville:
+    driver: bridge

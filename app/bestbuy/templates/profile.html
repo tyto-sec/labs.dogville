@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Editar perfil — Dog Ville{% endblock %}
+{% block content %}
+  <h1>Editar perfil</h1>
+  <form method="post" style="max-width:520px">
+    <label>Nome de exibição</label>
+    <input name="display_name" value="{{ user.display_name }}">
+    <label>Bio (aceita formatação)</label>
+    <textarea name="bio" rows="6">{{ user.bio }}</textarea>
+    <button class="btn" type="submit">Salvar</button>
+  </form>
+{% endblock %}

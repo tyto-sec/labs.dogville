@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Área da equipe</h1>
+  <p>Contatos e anotações internas da equipe Dog Ville.</p>
+  <table>
+    <thead>
+      <tr><th>Nome</th><th>Função</th><th>Anotação</th></tr>
+    </thead>
+    <tbody>
+      {% for s in staff %}
+      <tr>
+        <td>{{ s.name }}</td>
+        <td>{{ s.role }}</td>
+        <td><div class="note">{{ s.note }}</div></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

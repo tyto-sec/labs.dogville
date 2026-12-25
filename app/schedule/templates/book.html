@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Agendar horário</h1>
+  <form method="post" style="max-width:420px">
+    <label>Seu nome</label>
+    <input name="name">
+    <label>E-mail</label>
+    <input name="email" type="email">
+    <label>Nome do pet</label>
+    <input name="pet_name">
+    <label>Serviço</label>
+    <select name="service">
+      <option>Banho</option>
+      <option>Tosa</option>
+      <option>Banho + Tosa</option>
+    </select>
+    <label>Horário</label>
+    <input name="slot" placeholder="2024-04-02 10:00">
+    <button class="btn" type="submit">Agendar</button>
+  </form>
+{% endblock %}

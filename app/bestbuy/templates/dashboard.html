@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Dog Ville{% endblock %}
+{% block content %}
+  <h1>Olá, {{ user.display_name }}</h1>
+  <p>Bem-vindo ao painel da loja Dog Ville.</p>
+  <h2>Bio</h2>
+  <div class="bio">{{ rendered_bio|safe }}</div>
+  <p><a class="btn" href="/{{ admin_path }}/profile">Editar perfil</a></p>
+{% endblock %}

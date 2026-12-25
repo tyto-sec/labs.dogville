@@ -1,0 +1,9 @@
+Dog Ville — notas de backup (web01)
+====================================
+
+Share usado para backups do banco e arquivos antigos.
+Exportado por web01 via NFS (porta 2049) e montado nos servidores de aplicação.
+
+TODO (infra): o /etc/exports ainda está com no_root_squash por causa do
+script antigo de restore. Não remover antes de migrar os backups.
+Anotado em 2024-02-18.

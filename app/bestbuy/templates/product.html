@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} — Dog Ville{% endblock %}
+{% block content %}
+  <h1>{{ product.name }}</h1>
+  <p>{{ product.description }}</p>
+  <p class="price">R$ {{ '%.2f'|format(product.price) }}</p>
+  <p><a class="btn" href="/">Voltar</a></p>
+{% endblock %}

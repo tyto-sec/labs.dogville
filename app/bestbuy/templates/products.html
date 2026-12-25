@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Produtos — Dog Ville{% endblock %}
+{% block content %}
+  <h1>Nossos produtos</h1>
+  <div class="grid">
+    {% for p in products %}
+      <div class="card">
+        <h2><a href="/product/{{ p.id }}">{{ p.name }}</a></h2>
+        <p>{{ p.description }}</p>
+        <p class="price">R$ {{ '%.2f'|format(p.price) }}</p>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}
